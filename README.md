@@ -1,11 +1,17 @@
-# Re:Wear AI Outfit Creator
+# Re:Wear — AI Outfit Creator
 
-## Features
-- Upload random clothing items from the user's own closet.
-- Mode 1 — Use all my items: asks the AI to include every selected piece (maximum 6 per request).
-- Mode 2 — Smart styling: selects a practical subset, prioritizing top, bottom, outerwear, shoes, bag and accessory categories, then asks AI to choose a wearable combination.
-- Everyday-wearable styling: practical, comfortable, balanced colors, realistic layering.
-- AI result appears on a faceless mannequin. If the API fails, the website displays the error rather than substituting a preset outfit.
+## What this project does
+- Upload clothing photos from a user's own wardrobe.
+- Select **Use all my items** or **Smart styling**.
+- Choose occasion and season.
+- Send the selected items to a Netlify Function that prepares a reference board and calls the Try-On Diffusion API through RapidAPI.
+- Display the returned image on the page, with download and local save options.
+- If the AI provider is not configured or returns an error, show the actual error. The website does not substitute demo outfits.
 
 ## Deploy
-Deploy the complete folder to Netlify through GitHub. Configure `RAPIDAPI_KEY` in Netlify environment variables, then redeploy. This is a real API integration but generation quality depends on the third-party model. The model receives a reference board of the uploaded pieces; it may still omit or alter some garment details. The Smart mode currently uses category-based preselection plus AI styling, not a separate computer-vision wardrobe-ranking model.
+1. Deploy this folder to Netlify with GitHub or Netlify's supported Git deployment.
+2. In Netlify, open **Site configuration → Environment variables**.
+3. Add `RAPIDAPI_KEY` with your own key for the `try-on-diffusion.p.rapidapi.com` API.
+4. Redeploy the site.
+
+AI generation is not live until a valid provider subscription/key is configured. Provider pricing, quota, availability and output quality are controlled by the third party. The AI receives a combined reference board, so exact garment preservation and inclusion cannot be guaranteed.
